@@ -1,0 +1,36 @@
+name: tests
+
+# The fork's own check on every push to main: typecheck and unit-test the tRPC
+# package, where most of the business logic lives (AGENTS.md). The Husky
+# pre-commit hook stays the gate before a commit; this gives main a verdict.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4.3.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6.0.8
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck @karakeep/trpc
+        run: pnpm --filter @karakeep/trpc typecheck
+      - name: Unit tests @karakeep/trpc
+        run: pnpm --filter @karakeep/trpc exec vitest run
