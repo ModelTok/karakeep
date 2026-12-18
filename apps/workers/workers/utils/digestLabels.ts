@@ -1,3 +1,5 @@
+import { isPolishLanguage } from "@karakeep/shared/prompts";
+
 /** Languages a reader can pick for their digest. */
 export type DigestLanguage = "en" | "pl";
 
@@ -65,9 +67,8 @@ export function resolveDigestLanguage(
       labels: labelsFor(digestLanguage),
     };
   }
-  const isPolish = /^(pl|pol|polish|polski)\b/i.test(inferredTagLang.trim());
   return {
     promptLanguage: inferredTagLang,
-    labels: labelsFor(isPolish ? "pl" : "en"),
+    labels: labelsFor(isPolishLanguage(inferredTagLang) ? "pl" : "en"),
   };
 }

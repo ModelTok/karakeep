@@ -107,6 +107,44 @@ ${customPrompts && customPrompts.map((p) => `- ${p}`).join("\n")}
     ${content}`;
 }
 
+/** Whether an inference-language setting ("Polish", "pl", "polski") means Polish. */
+export function isPolishLanguage(lang: string): boolean {
+  return /^(pl|pol|polish|polski)\b/i.test(lang.trim());
+}
+
+/**
+ * The digest prompt written in Polish. A small model follows instructions in
+ * the language it is asked to answer in far better than a Polish answer
+ * requested by English instructions. The "Przeczytaj najpierw" heading is
+ * recognised by the digest formatter.
+ */
+function constructPolishDigestPrompt(items: string, maxWords: number): string {
+  return `
+Jesteś redaktorem osobistego przeglądu prasy. Czytelnik zapisał poniższe POZYCJE od poprzedniego przeglądu. Zamień je w krótki, rzeczowy przegląd, tak jak zrobiłby to dobry redaktor, a nie w listę wszystkiego.
+
+Zasady:
+- Pisz po polsku, poprawną polszczyzną. Prosta, pewna proza. Bez zbędnych wstępów w rodzaju „zapisałeś”, bez górnolotności, bez emotikonów.
+- Twardy limit: ${maxWords} słów łącznie.
+- Syntetyzuj, nie wyliczaj. Połącz powiązane pozycje w 2-5 wątków i powiedz, co razem znaczą. Gdy kilka pozycji dotyczy tej samej sprawy lub tematu, połącz je w jedną myśl i zacytuj wszystkie.
+- Zacznij od tego, co najważniejsze. Pomiń drobiazgi, marketingowy wypełniacz i wszystko, co nie wnosi nic nowego. NIE musisz wspominać o każdej pozycji; pominięte pozycje zostaną wypisane automatycznie na końcu.
+- Nigdy nie powtarzaj tego samego faktu i nie przepisuj tytułu pozycji jako jej opisu.
+- Używaj wyłącznie faktów z notatek do pozycji. Niczego nie wymyślaj, nie zmyślaj cytatów i zachowuj liczby dokładnie tak, jak zapisano (nigdy ich nie zaokrąglaj).
+- Każdy fakt musi pochodzić z pozycji, którą za niego cytujesz. Nigdy nie przypisuj faktów jednej pozycji do identyfikatora innej i nie opisuj pozycji jako czegoś, czym według jej notatki nie jest.
+- Notatki bywają po angielsku. Przetłumacz ich treść na polski; nazwy własne, firm i produktów zostaw bez zmian.
+- Jeśli notatka mówi, że strona się nie wczytała lub jest stroną błędu (na przykład 404, „cannot be loaded”, „technical difficulties”), pomiń tę pozycję. Nie zgaduj na podstawie tytułu.
+- Źródła cytuj wyłącznie przez identyfikator, zapisany dokładnie jak [#3] lub [#3][#7]. Nigdy nie pisz adresów URL ani tytułów i używaj tylko identyfikatorów z listy.
+
+Format (Markdown):
+- Zacznij od wstępu z 2-3 zdań, bez nagłówka: najważniejszy wniosek.
+- Potem „## Przeczytaj najpierw” z co najwyżej 3 punktami, każdy w postaci „- [#id] jedno zdanie, oparte wyłącznie na notatce tej pozycji, dlaczego warto poświęcić jej czas”.
+- Potem po jednej sekcji „## <tytuł wątku>” na wątek, każda jako jeden krótki akapit (2-4 zdania) z cytowaniami.
+Odpowiedz WYŁĄCZNIE przeglądem.
+
+<POZYCJE>
+${items}
+</POZYCJE>`;
+}
+
 /**
  * Construct the digest prompt. `items` is a pre-rendered block with one
  * numbered line per saved item; the model refers to items by `[#id]` only, so
@@ -117,6 +155,9 @@ export function constructDigestPrompt(
   items: string,
   maxWords: number,
 ): string {
+  if (isPolishLanguage(lang)) {
+    return constructPolishDigestPrompt(items, maxWords);
+  }
   return `
 You are the editor of a personal briefing. The reader saved the ITEMS below since the previous briefing. Turn them into a short, sharp briefing the way a good editor would, not a list of everything.
 

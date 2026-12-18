@@ -98,3 +98,34 @@ describe("prompt sizing", () => {
     expect(prompt).toContain("A short note.");
   });
 });
+
+describe("Polish digest prompt", () => {
+  test("is written in Polish when the language is Polish, however it is spelled", async () => {
+    for (const lang of ["Polish", "polish", "pl", "polski", "Polski (PL)"]) {
+      const { prompt } = await buildDigestPrompt(
+        lang,
+        ["[#1] Tytuł (example.pl) | Notatka."],
+        200,
+        CONTEXT,
+      );
+      expect(prompt).toContain("Jesteś redaktorem");
+      expect(prompt).toContain("Przeczytaj najpierw");
+      expect(prompt).toContain("Twardy limit: 200 słów");
+      expect(prompt).toContain("[#1] Tytuł (example.pl) | Notatka.");
+      expect(prompt).not.toContain("You are the editor");
+    }
+  });
+
+  test("other languages keep the English prompt", async () => {
+    for (const lang of ["english", "German", "plain English"]) {
+      const { prompt } = await buildDigestPrompt(
+        lang,
+        ["[#1] Title (example.com)"],
+        200,
+        CONTEXT,
+      );
+      expect(prompt).toContain("You are the editor");
+      expect(prompt).toContain(`Write in ${lang}.`);
+    }
+  });
+});

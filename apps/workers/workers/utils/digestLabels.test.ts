@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { constructDigestPrompt } from "@karakeep/shared/prompts";
 import { digestTitle, renderDigest } from "./digestFormatter";
 import {
   EN_LABELS,
@@ -85,5 +86,32 @@ describe("a Polish digest", () => {
     expect(out).toContain("## Zapisane także");
     expect(out).toContain("Od ostatniego przeglądu zapisano 3 linki.");
     expect(out).not.toContain("Picked for you");
+  });
+});
+
+describe("the digest prompt follows the digest language setting", () => {
+  const promptFor = (
+    digestLanguage: "en" | "pl" | null,
+    inferredTagLang: string,
+  ) =>
+    constructDigestPrompt(
+      resolveDigestLanguage(digestLanguage, inferredTagLang).promptLanguage,
+      "[#1] Item",
+      200,
+    );
+
+  it("uses the Polish prompt when Polish is chosen, whatever the inference language", () => {
+    expect(promptFor("pl", "english")).toContain("Jesteś redaktorem");
+  });
+
+  it("uses the English prompt when English is chosen, even if the inference language is Polish", () => {
+    const prompt = promptFor("en", "polish");
+    expect(prompt).toContain("You are the editor");
+    expect(prompt).toContain("Write in English.");
+  });
+
+  it("only falls back to the inference language when no digest language is set", () => {
+    expect(promptFor(null, "polish")).toContain("Jesteś redaktorem");
+    expect(promptFor(null, "english")).toContain("You are the editor");
   });
 });

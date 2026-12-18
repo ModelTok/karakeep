@@ -260,9 +260,10 @@ function trimModelExtras(text: string): string {
   for (const l of lines) {
     const heading = l.trim().match(HEADING)?.[1];
     if (heading !== undefined) {
-      skipping = /^(in )?(conclusion|final thoughts|closing thoughts)\b/i.test(
-        heading,
-      );
+      skipping =
+        /^(in )?(conclusion|final thoughts|closing thoughts)\b/i.test(
+          heading,
+        ) || /^(podsumowanie|wnioski|na koniec)\b/i.test(heading);
     }
     if (!skipping) {
       out.push(l);
@@ -293,7 +294,7 @@ function trimModelExtras(text: string): string {
         break;
       }
     }
-    if (!/read first/i.test(section)) {
+    if (!/read first|przeczytaj najpierw/i.test(section)) {
       const label = lines[start - 1]?.trim() ?? "";
       const isLabel =
         label.length > 0 &&

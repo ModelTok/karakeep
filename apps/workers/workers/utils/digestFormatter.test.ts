@@ -493,3 +493,49 @@ describe("renderDigest", () => {
     expect(out).toContain("…and 7 more saved.");
   });
 });
+
+describe("renderDigest with a Polish briefing", () => {
+  const items = prepareDigestItems([
+    row("Alfa", "https://a.com/1", "Streszczenie alfa."),
+    row("Beta", "https://b.com/2", "Streszczenie beta."),
+    row("Gamma", "https://c.com/3", "Streszczenie gamma."),
+  ]);
+
+  test("builds title links under the Polish 'read first' heading and drops a closing summary", () => {
+    const out = renderDigest(
+      [
+        "To był tydzień pełen zmian na rynku.",
+        "",
+        "## Przeczytaj najpierw",
+        "- [#1] Najjaśniejsze wyjaśnienie sprawy.",
+        "",
+        "## Rynek",
+        "Alfa i beta zgadzają się w tej sprawie [#1][#2].",
+        "",
+        "## Podsumowanie",
+        "Wszystko to razem daje obraz całości.",
+      ].join("\n"),
+      items,
+    );
+    expect(out).toContain(
+      "- **[Alfa](https://a.com/1)** — Najjaśniejsze wyjaśnienie sprawy.",
+    );
+    expect(out).not.toContain("Podsumowanie");
+  });
+
+  test("keeps a trailing 'Przeczytaj najpierw' list", () => {
+    const out = renderDigest(
+      [
+        "Krótki wstęp do przeglądu, który ma wystarczająco dużo znaków.",
+        "",
+        "## Rynek",
+        "Alfa i beta zgadzają się w tej sprawie [#1][#2].",
+        "",
+        "## Przeczytaj najpierw",
+        "- [#3] Powód, dla którego warto to przeczytać.",
+      ].join("\n"),
+      items,
+    );
+    expect(out).toContain("Powód, dla którego warto to przeczytać.");
+  });
+});
