@@ -467,11 +467,7 @@ export function renderDigest(
   // Picked articles get their own section, so they are not repeated below.
   const pickIds = new Set(picks.map((p) => p.id));
   const uncited = items.filter((i) => !cited.has(i.id) && !pickIds.has(i.id));
-  return [
-    body,
-    pickedForYou(picks, false, labels),
-    alsoSaved(uncited, labels),
-  ]
+  return [body, pickedForYou(picks, false, labels), alsoSaved(uncited, labels)]
     .filter(Boolean)
     .join("\n\n");
 }

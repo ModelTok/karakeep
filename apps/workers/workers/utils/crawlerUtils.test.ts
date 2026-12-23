@@ -54,9 +54,9 @@ describe("deadFeedPageAction", () => {
 
   it("never discards bookmarks the user saved themselves", () => {
     for (const source of ["web", "extension", "import", "api", "cli", null]) {
-      expect(
-        deadFeedPageAction({ source, statusCode: 404, ageMs: old }),
-      ).toBe("keep");
+      expect(deadFeedPageAction({ source, statusCode: 404, ageMs: old })).toBe(
+        "keep",
+      );
     }
   });
 

@@ -579,6 +579,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "Kanał RSS",
     "source_import": "Import",
+    "source_digest": "Przegląd",
     "source_unknown": "Nieznane",
     "item_one": "element",
     "item_other": "elementy",

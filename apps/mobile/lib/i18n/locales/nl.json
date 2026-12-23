@@ -569,6 +569,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "RSS-feed",
     "source_import": "Import",
+    "source_digest": "Overzicht",
     "source_unknown": "Onbekend",
     "item_one": "item",
     "item_other": "items",

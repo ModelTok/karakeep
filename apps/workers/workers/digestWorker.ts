@@ -245,7 +245,9 @@ async function recommend(
 type DigestLanguageChoice = ReturnType<typeof resolveDigestLanguage>;
 
 /** The reader's digest language: their explicit choice, else the AI inference language. */
-async function loadDigestLanguage(userId: string): Promise<DigestLanguageChoice> {
+async function loadDigestLanguage(
+  userId: string,
+): Promise<DigestLanguageChoice> {
   const settings = await db.query.users.findFirst({
     where: eq(users.id, userId),
     columns: { inferredTagLang: true, digestLanguage: true },

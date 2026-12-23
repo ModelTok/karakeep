@@ -579,6 +579,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "RSS kanál",
     "source_import": "Import",
+    "source_digest": "Přehled",
     "source_unknown": "Neznámé",
     "item_one": "položka",
     "item_other": "položek",

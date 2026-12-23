@@ -564,6 +564,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "Nguồn cấp RSS",
     "source_import": "Nhập",
+    "source_digest": "Bản tổng hợp",
     "source_unknown": "Không xác định",
     "item_other": "mục",
     "tags_empty": "Thẻ sẽ xuất hiện khi bạn sắp xếp dấu trang.",

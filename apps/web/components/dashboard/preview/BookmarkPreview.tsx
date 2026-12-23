@@ -464,7 +464,11 @@ export default function BookmarkPreview({
   useHotkeys(
     "alt+j",
     () => navigation?.onNext?.(),
-    { enabled: !!navigation?.onNext, preventDefault: true, enableOnFormTags: true },
+    {
+      enabled: !!navigation?.onNext,
+      preventDefault: true,
+      enableOnFormTags: true,
+    },
     [navigation?.onNext],
   );
   useHotkeys(

@@ -569,6 +569,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "RSS-Feed",
     "source_import": "Import",
+    "source_digest": "Zusammenfassung",
     "source_unknown": "Unbekannt",
     "item_one": "Element",
     "item_other": "Elemente",

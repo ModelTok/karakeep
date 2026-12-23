@@ -569,6 +569,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "RSS-hírcsatorna",
     "source_import": "Importálás",
+    "source_digest": "Összefoglaló",
     "source_unknown": "Ismeretlen",
     "item_one": "elem",
     "item_other": "elem",

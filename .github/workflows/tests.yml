@@ -1,8 +1,9 @@
 name: tests
 
-# The fork's own check on every push to main: typecheck and unit-test the tRPC
-# package, where most of the business logic lives (AGENTS.md). The Husky
-# pre-commit hook stays the gate before a commit; this gives main a verdict.
+# The fork's own check on every push to main. It runs the same checks as
+# upstream karakeep's CI, plus the plugins tests, on GitHub-hosted runners (this
+# repository is public, so never self-hosted ones). The Husky pre-commit hook
+# stays the gate before a commit; this gives main a verdict.
 on:
   push:
     branches: [main]
@@ -17,9 +18,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  tests:
+  static:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4.3.1
         with:
@@ -30,7 +31,78 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Typecheck @karakeep/trpc
-        run: pnpm --filter @karakeep/trpc typecheck
-      - name: Unit tests @karakeep/trpc
-        run: pnpm --filter @karakeep/trpc exec vitest run
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: pnpm lint && pnpm exec sherif
+      - name: Format
+        if: ${{ !cancelled() }}
+        run: pnpm format
+      - name: OpenAPI spec and DB migrations are up to date
+        if: ${{ !cancelled() }}
+        run: |
+          pnpm --filter @karakeep/open-api run generate
+          pnpm db:generate
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4.3.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6.0.8
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Each package starts its own Vitest worker pool. Starting all of them at
+      # once can time out the first auth test on 4 vCPUs. The e2e tests have
+      # their own job.
+      - name: Unit tests
+        run: >-
+          pnpm exec turbo run test --concurrency=3 --log-order=grouped --continue
+          --filter=@karakeep/shared
+          --filter=@karakeep/trpc
+          --filter=@karakeep/workers
+          --filter=@karakeep/api
+          --filter=@karakeep/shared-server
+          --filter=@karakeep/mcp
+          --filter=@karakeep/mobile
+      # Alone: its rate limit tests hash 50 passwords within the default 5s
+      # timeout, which they miss when other packages compete for the 4 vCPUs.
+      - name: Web unit tests
+        if: ${{ !cancelled() }}
+        run: pnpm --filter @karakeep/web exec vitest run
+      # These start Redis and Restate containers.
+      - name: Plugin tests
+        if: ${{ !cancelled() }}
+        run: pnpm --filter @karakeep/plugins exec vitest run
+
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4.3.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6.0.8
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Full Chromium: the headless shell cannot load unpacked extensions.
+      - name: Install Playwright Chromium
+        working-directory: packages/e2e_tests
+        run: pnpm exec playwright install chromium
+      - name: E2E tests
+        working-directory: packages/e2e_tests
+        run: pnpm test
+      - name: Docker logs
+        if: failure()
+        run: tail -n 100 packages/e2e_tests/setup/docker-logs/* || true
