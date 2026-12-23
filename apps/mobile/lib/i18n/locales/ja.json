@@ -564,6 +564,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "RSSフィード",
     "source_import": "インポート",
+    "source_digest": "ダイジェスト",
     "source_unknown": "不明",
     "item_other": "件",
     "tags_empty": "ブックマークを整理すると、ここにタグが表示されます。",

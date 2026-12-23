@@ -65,7 +65,7 @@ jobs:
       # their own job.
       - name: Unit tests
         run: >-
-          pnpm exec turbo run test --concurrency=3 --log-order=grouped
+          pnpm exec turbo run test --concurrency=3 --log-order=grouped --continue
           --filter=@karakeep/shared
           --filter=@karakeep/trpc
           --filter=@karakeep/workers

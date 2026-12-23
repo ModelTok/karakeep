@@ -564,6 +564,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "RSS 피드",
     "source_import": "가져오기",
+    "source_digest": "다이제스트",
     "source_unknown": "알 수 없음",
     "item_other": "개",
     "tags_empty": "북마크를 정리하면 여기에 태그가 표시됩니다.",

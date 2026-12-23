@@ -569,6 +569,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "RSS-flöde",
     "source_import": "Import",
+    "source_digest": "Sammandrag",
     "source_unknown": "Okänd",
     "item_one": "objekt",
     "item_other": "objekt",

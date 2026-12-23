@@ -564,6 +564,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "RSS 訂閱",
     "source_import": "匯入",
+    "source_digest": "摘要",
     "source_unknown": "未知",
     "item_other": "項",
     "tags_empty": "整理書籤時，標籤會顯示在這裡。",

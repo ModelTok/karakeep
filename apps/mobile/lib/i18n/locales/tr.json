@@ -569,6 +569,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "RSS beslemesi",
     "source_import": "İçe aktarma",
+    "source_digest": "Özet",
     "source_unknown": "Bilinmiyor",
     "item_one": "öğe",
     "item_other": "öğe",

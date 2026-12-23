@@ -564,6 +564,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "RSS 订阅",
     "source_import": "导入",
+    "source_digest": "摘要",
     "source_unknown": "未知",
     "item_other": "项",
     "tags_empty": "整理书签后，标签会显示在这里。",

@@ -574,6 +574,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "Flux RSS",
     "source_import": "Import",
+    "source_digest": "Rezumat",
     "source_unknown": "Necunoscut",
     "item_one": "element",
     "item_other": "de elemente",

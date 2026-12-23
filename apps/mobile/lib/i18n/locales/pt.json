@@ -574,6 +574,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "Feed RSS",
     "source_import": "Importação",
+    "source_digest": "Resumo",
     "source_unknown": "Desconhecida",
     "item_one": "item",
     "item_other": "itens",

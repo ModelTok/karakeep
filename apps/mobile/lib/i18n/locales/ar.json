@@ -589,6 +589,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "خلاصة RSS",
     "source_import": "استيراد",
+    "source_digest": "الملخص",
     "source_unknown": "غير معروف",
     "item_one": "عنصر",
     "item_other": "عنصر",

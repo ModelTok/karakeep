@@ -569,6 +569,7 @@
     "source_singlefile": "SingleFile",
     "source_rss": "RSS-syöte",
     "source_import": "Tuonti",
+    "source_digest": "Kooste",
     "source_unknown": "Tuntematon",
     "item_one": "kohde",
     "item_other": "kohdetta",
