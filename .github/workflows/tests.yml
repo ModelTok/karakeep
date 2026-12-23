@@ -69,11 +69,15 @@ jobs:
           --filter=@karakeep/shared
           --filter=@karakeep/trpc
           --filter=@karakeep/workers
-          --filter=@karakeep/web
           --filter=@karakeep/api
           --filter=@karakeep/shared-server
           --filter=@karakeep/mcp
           --filter=@karakeep/mobile
+      # Alone: its rate limit tests hash 50 passwords within the default 5s
+      # timeout, which they miss when other packages compete for the 4 vCPUs.
+      - name: Web unit tests
+        if: ${{ !cancelled() }}
+        run: pnpm --filter @karakeep/web exec vitest run
       # These start Redis and Restate containers.
       - name: Plugin tests
         if: ${{ !cancelled() }}
