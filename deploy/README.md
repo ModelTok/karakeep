@@ -108,6 +108,13 @@ To change models: set them in `.env`, then re-run `./pull-models.sh` and `docker
 Lighter text model for weak hardware: `llama3.2:1b`. Heavier/better: `qwen2.5:7b`.
 For GPU acceleration, uncomment the `deploy:` block on the `ollama` service.
 
+### Text inference on the NPU
+
+On a PC with a Ryzen AI (XDNA2) NPU, tagging, summaries, image tags and the digest can run on the NPU instead,
+through a native FastFlowLM server. It is about 2–4× faster, uses about 5–9× less energy per task, and leaves the
+CPU free. Ollama stays for embeddings. Setup, the `.env` lines and the rollback are in
+[`flm-local/README.md`](flm-local/README.md).
+
 ## Video download + transcription (local whisper-asr)
 Off by default. Enable in `.env`:
 ```bash
