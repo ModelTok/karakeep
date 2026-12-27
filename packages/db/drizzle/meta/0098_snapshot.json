@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "bc829f6e-ca7f-480b-aa6d-a0cb16736304",
+  "id": "43d7a4d1-a7e2-44a0-8059-2bdf13c9a118",
   "prevId": "d02183f9-dc53-4bc5-be51-e42153495c3a",
   "tables": {
     "account": {
@@ -663,20 +663,6 @@
           "notNull": false,
           "autoincrement": false,
           "default": 200
-        },
-        "transcript": {
-          "name": "transcript",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "transcriptionStatus": {
-          "name": "transcriptionStatus",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
         },
         "probeMetadataAt": {
           "name": "probeMetadataAt",
@@ -2021,11 +2007,12 @@
         }
       },
       "indexes": {
-        "importStaging_session_status_idx": {
-          "name": "importStaging_session_status_idx",
+        "importStaging_session_status_createdAt_idx": {
+          "name": "importStaging_session_status_createdAt_idx",
           "columns": [
             "importSessionId",
-            "status"
+            "status",
+            "createdAt"
           ],
           "isUnique": false
         },
@@ -3532,21 +3519,6 @@
           "notNull": true,
           "autoincrement": false,
           "default": 30
-        },
-        "digestEnabled": {
-          "name": "digestEnabled",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": false
-        },
-        "digestLanguage": {
-          "name": "digestLanguage",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
         },
         "readerFontSize": {
           "name": "readerFontSize",

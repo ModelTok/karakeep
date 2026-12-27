@@ -15,6 +15,7 @@ export const zUserLocalSettings = z.object({
   showSummary: z.boolean().optional().default(false),
   showNewItemCard: z.boolean().optional().default(true),
   imageFit: z.enum(["cover", "contain"]).optional().default("cover"),
+  sortOrder: z.enum(["asc", "desc"]).optional().default("desc"),
 });
 
 export type UserLocalSettings = z.infer<typeof zUserLocalSettings>;
