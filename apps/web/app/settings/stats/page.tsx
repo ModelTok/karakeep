@@ -43,6 +43,7 @@ import {
   Newspaper,
   Rss,
   Smartphone,
+  Sparkles,
   Star,
   Tag,
   Upload,
@@ -55,6 +56,7 @@ import { z } from "zod";
 import type { AssetTypes } from "@karakeep/db/schema";
 import { useTRPC } from "@karakeep/shared-react/trpc";
 import { zBookmarkSourceSchema } from "@karakeep/shared/types/bookmarks";
+import { WRAPPED_YEAR } from "@karakeep/shared/wrapped";
 import { mapDBAssetTypeToUserType } from "@karakeep/trpc/lib/attachments";
 
 type BookmarkSource = z.infer<typeof zBookmarkSourceSchema>;
@@ -364,6 +366,7 @@ export default function StatsPage() {
   const { t, i18n } = useTranslation();
   const { data: stats, isLoading } = useQuery(api.users.stats.queryOptions());
   const { data: userSettings } = useQuery(api.users.settings.queryOptions());
+  const { data: hasWrapped } = useQuery(api.users.hasWrapped.queryOptions());
 
   if (isLoading) {
     return (
@@ -475,6 +478,16 @@ export default function StatsPage() {
     <SettingsPage
       title={t("settings.stats.usage_statistics")}
       description={t("settings.stats.insights_description")}
+      action={
+        hasWrapped ? (
+          <Button asChild>
+            <NextLink href="/dashboard/wrapped">
+              <Sparkles />
+              {t("wrapped.view", { year: WRAPPED_YEAR })}
+            </NextLink>
+          </Button>
+        ) : undefined
+      }
     >
       {/* Overview Stats */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

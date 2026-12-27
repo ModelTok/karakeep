@@ -76,6 +76,9 @@ const allEnv = z.object({
   OPENAI_REASONING_EFFORT: z
     .enum(["none", "minimal", "low", "medium", "high", "xhigh"])
     .optional(),
+  OPENAI_IMAGE_REASONING_EFFORT: z
+    .enum(["none", "minimal", "low", "medium", "high", "xhigh"])
+    .optional(),
   OLLAMA_BASE_URL: z.string().url().optional(),
   OLLAMA_KEEP_ALIVE: z.string().optional(),
   OLLAMA_THINK: z.enum(["true", "false"]).optional(),
@@ -147,6 +150,7 @@ const allEnv = z.object({
   INFERENCE_NUM_WORKERS: z.coerce.number().default(1),
   SEARCH_NUM_WORKERS: z.coerce.number().default(50),
   SEARCH_JOB_TIMEOUT_SEC: z.coerce.number().default(30),
+  SEARCH_WARM_ON_FOCUS: stringBool("false"),
   WEBHOOK_NUM_WORKERS: z.coerce.number().default(1),
   ASSET_PREPROCESSING_NUM_WORKERS: z.coerce.number().default(1),
   ASSET_PREPROCESSING_JOB_TIMEOUT_SEC: z.coerce.number().default(60),
@@ -215,6 +219,7 @@ const allEnv = z.object({
   // Legal
   TERMS_OF_SERVICE_URL: z.string().url().optional(),
   PRIVACY_POLICY_URL: z.string().url().optional(),
+  ALLOW_SIGNIN_PAGE_INDEXING: stringBool("false"),
 
   // Build only flag
   SERVER_VERSION: z.string().optional(),
@@ -440,6 +445,7 @@ const serverConfigSchema = allEnv.transform((val, ctx) => {
       openAITimeoutSec: val.OPENAI_TIMEOUT_SEC,
       openAIServiceTier: val.OPENAI_SERVICE_TIER,
       openAIReasoningEffort: val.OPENAI_REASONING_EFFORT,
+      openAIImageReasoningEffort: val.OPENAI_IMAGE_REASONING_EFFORT,
       ollamaBaseUrl: val.OLLAMA_BASE_URL,
       ollamaKeepAlive: val.OLLAMA_KEEP_ALIVE,
       ollamaThink:
@@ -570,6 +576,7 @@ const serverConfigSchema = allEnv.transform((val, ctx) => {
     search: {
       numWorkers: val.SEARCH_NUM_WORKERS,
       jobTimeoutSec: val.SEARCH_JOB_TIMEOUT_SEC,
+      warmOnFocus: val.SEARCH_WARM_ON_FOCUS,
     },
     logLevel: val.LOG_LEVEL,
     logNoColor: val.NO_COLOR,
@@ -587,6 +594,7 @@ const serverConfigSchema = allEnv.transform((val, ctx) => {
       termsOfServiceUrl: val.TERMS_OF_SERVICE_URL,
       privacyPolicyUrl: val.PRIVACY_POLICY_URL,
     },
+    allowSigninPageIndexing: val.ALLOW_SIGNIN_PAGE_INDEXING,
     serverVersion: val.SERVER_VERSION,
     changelogVersion: val.CHANGELOG_VERSION,
     disableNewReleaseCheck: val.DISABLE_NEW_RELEASE_CHECK,
@@ -781,6 +789,7 @@ export const clientConfig = {
       serverConfig.experimentalFeatures.semanticSearch &&
       serverConfig.embedding.enableAutoIndexing &&
       serverConfig.embedding.isConfigured,
+    warmOnFocus: serverConfig.search.warmOnFocus,
   },
   stripe: {
     isConfigured: serverConfig.stripe.isConfigured,
