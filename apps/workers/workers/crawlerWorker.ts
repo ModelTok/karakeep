@@ -88,11 +88,6 @@ import { withWorkerEventLog, withWorkerTracing } from "../workerTracing";
 import { getBookmarkDetails, updateAsset } from "../workerUtils";
 import { getGlobalBrowser } from "./utils/browser";
 import {
-  fetchYoutubeTranscript,
-  isYoutubeVideoUrl,
-  toSafeTranscriptHtml,
-} from "./utils/youtubeTranscript";
-import {
   DEAD_FEED_PAGE_RETRY_MS,
   deadFeedPageAction,
   normalizeContentType,
@@ -113,6 +108,11 @@ import {
   applyChallengePageAssessment,
   unavailableReaderViewAssessment,
 } from "./utils/html/readerViewAssessment";
+import {
+  fetchYoutubeTranscript,
+  isYoutubeVideoUrl,
+  toSafeTranscriptHtml,
+} from "./utils/youtubeTranscript";
 
 const crawler: Crawler = serverConfig.sandbox.url
   ? remoteCrawler
@@ -705,7 +705,11 @@ const crawlAndParseUrl = traced(
   async (
     ctx: CrawlContext,
     args: CrawlAndParseUrlArgs,
-  ): Promise<{ htmlContent: string; url: string; renderBlocked: boolean } | null> => {
+  ): Promise<{
+    htmlContent: string;
+    url: string;
+    renderBlocked: boolean;
+  } | null> => {
     const { url, userId, jobId, bookmarkId, abortSignal, runProxy, log } = ctx;
     const {
       oldAssets,
