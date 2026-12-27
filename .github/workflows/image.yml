@@ -1,0 +1,43 @@
+name: image
+
+# Builds the image that deploy/docker-compose.yml runs, so that the PC hosting
+# it needs no memory for the build. Start it by hand, then download the artifact
+# and `docker load` it (see deploy/README.md).
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version that /api/version reports, e.g. 0.36.0
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4.3.1
+        with:
+          persist-credentials: false
+      - name: Build
+        env:
+          VERSION: ${{ inputs.version }}
+        run: >-
+          docker build -f docker/Dockerfile --target aio
+          --build-arg "SERVER_VERSION=$VERSION"
+          -t "deploy-web:$VERSION" .
+      - name: Save
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          docker save "deploy-web:$VERSION" | zstd -T0 -6 -o image.tar.zst
+          sha256sum image.tar.zst
+          ls -l image.tar.zst
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: image
+          path: image.tar.zst
+          compression-level: 0
+          retention-days: 3

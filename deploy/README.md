@@ -131,6 +131,17 @@ docker run --rm -v karakeep_data:/data -v "$PWD":/backup alpine \
   tar czf /backup/karakeep-data-backup.tar.gz -C /data .
 ```
 
+### Update `web` without building on the host
+The build needs several GB of memory. GitHub can do it instead (workflow `image`):
+```bash
+gh workflow run image.yml -R ModelTok/karakeep -f version=0.36.0
+gh run download <run id> -R ModelTok/karakeep -n image       # image.tar.zst
+zstd -dc image.tar.zst | docker load                         # deploy-web:0.36.0
+docker tag deploy-web:latest deploy-web:previous             # the way back
+docker tag deploy-web:0.36.0 deploy-web:latest
+docker compose up -d --no-build --no-deps web
+```
+
 ## Notes
 - The host port `3000:3000` is only for LAN/first-run testing; remove it for tunnel-only exposure.
 - Never commit `.env` — it holds secrets and is gitignored.
